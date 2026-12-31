@@ -1,0 +1,1334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Surprise 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+ --pink:#ff91c8;
+ --purple:#b89aff;
+ --bg:#160d2c;
+ --glass:rgba(255,255,255,.09);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+ font-family:Poppins,sans-serif;
+ color:white;
+ background:linear-gradient(135deg,#160d2c,#482052,#78366f,#211333);
+ background-size:300% 300%;
+ animation:bg 15s ease infinite;
+ overflow-x:hidden;
+}
+
+@keyframes bg{
+ 0%{background-position:0% 50%}
+ 100%{background-position:100% 50%}
+}
+
+.hidden{display:none!important}
+
+h1{
+ font-family:Pacifico,cursive;
+ color:#ffd2ef;
+ font-size:clamp(35px,8vw,70px);
+ text-shadow:0 0 25px var(--pink);
+}
+
+h2{color:#ffd2ef;margin:18px 0}
+p{line-height:1.9;color:#f7dff1}
+
+button{
+ background:linear-gradient(120deg,var(--pink),var(--purple));
+ color:#35133c;
+ border:0;
+ padding:13px 24px;
+ border-radius:30px;
+ font-weight:bold;
+ font-family:inherit;
+ cursor:pointer;
+ margin:8px 4px;
+ transition:.3s;
+}
+
+button:hover{transform:scale(1.06);box-shadow:0 0 20px var(--pink)}
+
+input,textarea,select{
+ width:100%;
+ margin:8px 0 15px;
+ padding:12px;
+ border-radius:12px;
+ border:1px solid #ffffff50;
+ background:#ffffff18;
+ color:white;
+ font-family:inherit;
+ outline:none;
+}
+
+input::placeholder,textarea::placeholder{color:#e7c7df}
+select option{color:#222}
+textarea{min-height:85px;resize:vertical}
+
+label{font-size:13px;color:#ffd0ed}
+
+section{
+ min-height:100vh;
+ padding:100px 18px 65px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ position:relative;
+}
+
+.container{
+ width:100%;
+ max-width:850px;
+ padding:35px 22px;
+ border:1px solid #ffffff35;
+ border-radius:28px;
+ background:var(--glass);
+ backdrop-filter:blur(15px);
+ box-shadow:0 0 50px #ff91c820;
+}
+
+.tag{letter-spacing:4px;color:#ffd0ec;font-size:11px}
+
+.cake{
+ font-size:95px;
+ margin:20px;
+ animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-14px) rotate(5deg)}
+}
+
+nav{
+ position:fixed;
+ z-index:10;
+ top:10px;
+ left:50%;
+ transform:translateX(-50%);
+ width:96%;
+ max-width:900px;
+ padding:10px;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ background:#160d2cee;
+ border:1px solid #ffffff30;
+ border-radius:25px;
+ backdrop-filter:blur(15px);
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ font-size:11px;
+ padding:8px 10px;
+}
+
+nav a:hover{color:var(--pink)}
+
+#particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:1;
+}
+
+.fall{
+ position:absolute;
+ top:-40px;
+ animation:fall linear forwards;
+ pointer-events:none;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(500deg);opacity:0}
+}
+
+.timer{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:25px 0;
+}
+
+.time{
+ background:#ffffff18;
+ padding:15px;
+ border-radius:15px;
+ min-width:70px;
+}
+
+.time strong{display:block;font-size:25px;color:#ffd0ec}
+.time small{font-size:10px}
+
+.gift{
+ font-size:95px;
+ cursor:pointer;
+ display:inline-block;
+ animation:bounce 1.5s infinite;
+}
+
+.card{
+ padding:22px;
+ margin:20px 0;
+ border-radius:20px;
+ background:#ffffff13;
+ border:1px solid #ffffff30;
+}
+
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin:20px 0;
+}
+
+.photo{
+ height:190px;
+ border-radius:18px;
+ overflow:hidden;
+ background:#ffffff15;
+}
+
+.photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.5s;
+}
+
+.photo img:hover{transform:scale(1.1)}
+
+.slideshow{
+ position:relative;
+ width:100%;
+ max-width:500px;
+ height:320px;
+ margin:25px auto;
+ overflow:hidden;
+ border-radius:22px;
+ background:#ffffff18;
+}
+
+.slideshow img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ transition:opacity .5s;
+}
+
+.letter{
+ background:#fff0f8;
+ color:#65234d;
+ padding:28px;
+ border-radius:18px;
+ margin-top:20px;
+ animation:open .9s ease;
+}
+
+.letter p{color:#65234d}
+
+@keyframes open{
+ from{transform:rotateX(-80deg);opacity:0}
+ to{transform:rotateX(0);opacity:1}
+}
+
+#lockScreen{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ background:
+ radial-gradient(circle at 20% 20%,#823e83,#241033 65%);
+}
+
+.lockbox{
+ width:100%;
+ max-width:430px;
+ text-align:center;
+ padding:35px 25px;
+ border:1px solid #ffffff50;
+ border-radius:28px;
+ background:#ffffff13;
+ backdrop-filter:blur(20px);
+ box-shadow:0 0 70px #ff91c855;
+}
+
+.lockIcon{
+ font-size:75px;
+ animation:bounce 2s infinite;
+}
+
+.password{
+ text-align:center;
+ letter-spacing:5px;
+}
+
+#error{
+ color:#ffb0d1;
+ min-height:25px;
+ font-size:13px;
+}
+
+#studioGate{
+ position:fixed;
+ inset:0;
+ z-index:90;
+ background:#160d2cf5;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.studioBox{
+ max-width:420px;
+ width:100%;
+ text-align:center;
+ padding:35px 20px;
+ border-radius:25px;
+ border:1px solid #ffffff40;
+ background:#ffffff12;
+ backdrop-filter:blur(20px);
+}
+
+#studio{
+ padding:30px;
+ max-width:850px;
+ margin:30px auto;
+ text-align:left;
+}
+
+#studio h2{text-align:center}
+
+.field{margin:15px 0}
+
+#toast{
+ position:fixed;
+ bottom:20px;
+ left:50%;
+ transform:translateX(-50%);
+ z-index:150;
+ display:none;
+ padding:12px 20px;
+ background:#ffb8de;
+ color:#321033;
+ border-radius:25px;
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ font-size:12px;
+}
+
+@media(max-width:500px){
+ nav a{font-size:9px;padding:7px}
+ .container{padding:28px 15px}
+ .photo{height:135px}
+ .slideshow{height:230px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<div id="toast"></div>
+
+<!-- =================================
+     FIRST LOCK SCREEN
+================================= -->
+
+<div id="lockScreen">
+ <div class="lockbox">
+
+  <div class="lockIcon">🔐</div>
+
+  <div class="tag">A LITTLE SECRET IS WAITING</div>
+
+  <h1 style="font-size:42px;margin:20px 0">
+   Hey You! 💗
+  </h1>
+
+  <p>
+   Someone has prepared something special.
+   But first, you need to unlock the magic!
+  </p>
+
+  <input
+   id="mainPassword"
+   class="password"
+   type="password"
+   placeholder="Enter the secret password"
+   autocomplete="off"
+  >
+
+  <button onclick="unlockWebsite()">
+   Unlock the Surprise ✨
+  </button>
+
+  <p id="error"></p>
+
+  <div style="margin-top:20px">🌸 🦋 ✨ 💗</div>
+
+ </div>
+</div>
+
+
+<!-- =================================
+     MAIN WEBSITE
+================================= -->
+
+<div id="mainWebsite" class="hidden">
+
+<nav>
+ <a href="#home">Home</a>
+ <a href="#countdown">Countdown</a>
+ <a href="#gift">Gift</a>
+ <a href="#memories">Memories</a>
+ <a href="#letter">Letter</a>
+ <a href="#celebration">Celebrate</a>
+ <a href="#studioGate" onclick="openStudio()">Studio 🔒</a>
+</nav>
+
+
+<!-- HOME -->
+
+<section id="home">
+ <div class="container">
+
+  <div class="tag">✨ A MONTH FULL OF MAGIC ✨</div>
+
+  <h1 id="heading">Birthday Month!</h1>
+
+  <div class="cake">🎂</div>
+
+  <h2 id="friendName">Hey Birthday Star!</h2>
+
+  <p id="welcome">
+   A beautiful new month has arrived.
+   Get ready for happiness, surprises and memories!
+  </p>
+
+  <button onclick="go('countdown')">
+   Begin the Celebration 💗
+  </button>
+
+ </div>
+</section>
+
+
+<!-- COUNTDOWN -->
+
+<section id="countdown">
+ <div class="container">
+
+  <div class="tag">THE BIG DAY IS APPROACHING</div>
+
+  <h2>⏳ Birthday Countdown</h2>
+
+  <div class="timer">
+   <div class="time"><strong id="days">00</strong><small>Days</small></div>
+   <div class="time"><strong id="hours">00</strong><small>Hours</small></div>
+   <div class="time"><strong id="minutes">00</strong><small>Minutes</small></div>
+   <div class="time"><strong id="seconds">00</strong><small>Seconds</small></div>
+  </div>
+
+  <p>Every second brings us closer to your special day! 🌷</p>
+
+ </div>
+</section>
+
+
+<!-- GIFT -->
+
+<section id="gift">
+ <div class="container">
+
+  <div class="tag">A SECRET SURPRISE</div>
+
+  <h2>Open Your Gift 🎁</h2>
+
+  <div class="gift" onclick="openGift()">🎁</div>
+
+  <p>Tap the gift to reveal your message!</p>
+
+  <div id="giftResult" class="card hidden">
+   <h2>Surprise! 💖</h2>
+   <p id="giftMessage"></p>
+   <div style="font-size:45px">🌸🦋✨</div>
+  </div>
+
+ </div>
+</section>
+
+
+<!-- MEMORIES -->
+
+<section id="memories">
+ <div class="container">
+
+  <div class="tag">LITTLE MOMENTS, BIG MEMORIES</div>
+
+  <h2>Our Memory Gallery 📸</h2>
+
+  <p>Some moments deserve to stay forever.</p>
+
+  <div class="gallery" id="gallery">
+   <div class="photo">🌸</div>
+   <div class="photo">💗</div>
+   <div class="photo">✨</div>
+   <div class="photo">🦋</div>
+  </div>
+
+  <h2>Memory Slideshow</h2>
+
+  <div class="slideshow">
+   <img id="slideImage" alt="Friendship memory slideshow">
+  </div>
+
+  <button onclick="previousSlide()">← Previous</button>
+  <button onclick="nextSlide()">Next →</button>
+
+  <p id="slideCount"></p>
+
+ </div>
+</section>
+
+
+<!-- LETTER -->
+
+<section id="letter">
+ <div class="container">
+
+  <div class="tag">WORDS FROM THE HEART</div>
+
+  <h2>A Letter For You 💌</h2>
+
+  <div class="gift" onclick="openLetter()">💌</div>
+
+  <p>Tap the envelope to read your letter.</p>
+
+  <div id="letterResult" class="letter hidden">
+   <h2 style="color:#a63a7a">
+    Dear <span id="letterName"></span>,
+   </h2>
+
+   <p id="letterText"></p>
+
+   <br>
+   <p>With lots of love and wishes,</p>
+   <p id="sender"></p>
+   💗
+  </div>
+
+ </div>
+</section>
+
+
+<!-- MUSIC -->
+
+<section id="music">
+ <div class="container">
+
+  <div class="tag">SOME BIRTHDAY MAGIC</div>
+
+  <h2>🎵 Music Corner</h2>
+
+  <p>Choose a music file from your device in the customization studio.</p>
+
+  <button onclick="toggleMusic()" id="musicButton">
+   ▶ Play Music
+  </button>
+
+  <audio id="audio" loop></audio>
+
+  <p id="musicStatus">No music selected yet.</p>
+
+ </div>
+</section>
+
+
+<!-- CELEBRATION -->
+
+<section id="celebration">
+ <div class="container">
+
+  <div class="cake">🎂💝</div>
+
+  <h1>Let's Celebrate!</h1>
+
+  <p id="finalMessage">
+   May this month bring you happiness, beautiful memories and endless smiles.
+  </p>
+
+  <button onclick="launchCelebration()">
+   Launch Fireworks! 🎆
+  </button>
+
+  <div id="finalResult" class="hidden card">
+   <h2>🎉 HAPPY BIRTHDAY MONTH! 🎉</h2>
+   <p>Keep shining, keep smiling and enjoy every moment!</p>
+  </div>
+
+ </div>
+</section>
+
+
+<!-- =================================
+     SEPARATE CUSTOMIZATION STUDIO
+================================= -->
+
+<div id="studioGate" class="hidden">
+
+ <div class="studioBox">
+
+  <div style="font-size:65px">🔒</div>
+
+  <h2>Customization Studio</h2>
+
+  <p>
+   This area is private.
+   Enter the studio password to access your controls.
+  </p>
+
+  <input
+   id="studioPassword"
+   type="password"
+   class="password"
+   placeholder="Studio password"
+   autocomplete="off"
+  >
+
+  <button onclick="unlockStudio()">
+   Open Studio 🎨
+  </button>
+
+  <p id="studioError"></p>
+
+  <button onclick="closeStudio()">
+   Return to Website
+  </button>
+
+ </div>
+</div>
+
+
+<div id="studio" class="container hidden">
+
+ <div class="tag" style="text-align:center">
+  PRIVATE CONTROL CENTER
+ </div>
+
+ <h2>🎨 Customization Studio</h2>
+
+ <p style="text-align:center">
+  Manage your entire birthday website from one place.
+ </p>
+
+ <div class="field">
+  <label>Friend's name</label>
+  <input id="inputName" placeholder="Friend's name">
+ </div>
+
+ <div class="field">
+  <label>Birthday date</label>
+  <input id="inputDate" type="date">
+ </div>
+
+ <div class="field">
+  <label>Your name</label>
+  <input id="inputSender" placeholder="Your name">
+ </div>
+
+ <div class="field">
+  <label>Website heading</label>
+  <input id="inputHeading">
+ </div>
+
+ <div class="field">
+  <label>Welcome message</label>
+  <textarea id="inputWelcome"></textarea>
+ </div>
+
+ <div class="field">
+  <label>Gift message</label>
+  <textarea id="inputGift"></textarea>
+ </div>
+
+ <div class="field">
+  <label>Personal letter</label>
+  <textarea id="inputLetter"></textarea>
+ </div>
+
+ <div class="field">
+  <label>Final message</label>
+  <textarea id="inputFinal"></textarea>
+ </div>
+
+ <h2>🌈 Theme Customization</h2>
+
+ <label>Choose a theme</label>
+ <select id="inputTheme">
+  <option value="pink">Dreamy Pink</option>
+  <option value="purple">Royal Purple</option>
+  <option value="blue">Ocean Blue</option>
+  <option value="gold">Golden Dreams</option>
+  <option value="night">Midnight Magic</option>
+ </select>
+
+ <h2>📸 Upload Memories</h2>
+
+ <p>Choose up to 4 pictures from your device.</p>
+
+ <input type="file" id="photoFiles" accept="image/*" multiple>
+
+ <h2>🎵 Background Music</h2>
+
+ <input type="file" id="musicFile" accept="audio/*">
+
+ <button onclick="playSelectedMusic()">Preview Music</button>
+
+ <hr style="border-color:#ffffff30;margin:25px 0">
+
+ <button onclick="applySettings()">Apply All Changes ✨</button>
+
+ <button onclick="saveSettings()">Save Settings 💾</button>
+
+ <button onclick="exportSettings()">Export Settings</button>
+
+ <button onclick="lockStudio()">Lock Studio 🔒</button>
+
+ <p style="font-size:11px;margin-top:15px">
+  Save settings stores text and theme preferences on this device.
+  Uploaded photos and music are selected separately.
+ </p>
+
+</div>
+
+<footer>
+ Made with 💗 for a special friend.
+ <br> A birthday month full of magic.
+</footer>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   1. PASSWORDS
+========================================= */
+
+const WEBSITE_PASSWORD = "surprise";
+const STUDIO_PASSWORD = "aabha";
+
+
+/* =========================================
+   2. DEFAULT CUSTOMIZATION
+========================================= */
+
+const DEFAULTS = {
+ name:"Birthday Star",
+ date:"2027-01-15",
+ sender:"Your Friend",
+ heading:"Birthday Month!",
+ welcome:"A beautiful new month has arrived. Get ready for happiness, surprises and memories! 💗",
+ gift:"May your days be filled with sunshine, laughter and wonderful memories! 🌸",
+ letter:"I hope this new chapter brings you happiness, success and countless beautiful moments. Thank you for being a wonderful friend!",
+ final:"May this month bring you happiness, beautiful memories and endless smiles.",
+ theme:"pink"
+};
+
+let settings={...DEFAULTS};
+
+let photos=[];
+let currentSlide=0;
+let slideInterval=null;
+let musicURL=null;
+
+
+/* =========================================
+   3. FIRST PASSWORD SCREEN
+========================================= */
+
+function unlockWebsite(){
+
+ const password=document.getElementById("mainPassword").value;
+
+ if(password===WEBSITE_PASSWORD){
+
+  document.getElementById("lockScreen").classList.add("hidden");
+  document.getElementById("mainWebsite").classList.remove("hidden");
+
+  startParticles();
+
+ }else{
+
+  document.getElementById("error").textContent=
+  "Oops! That's not the right password. Try again 💗";
+
+ }
+
+}
+
+document.getElementById("mainPassword")
+.addEventListener("keydown",e=>{
+ if(e.key==="Enter")unlockWebsite();
+});
+
+
+/* =========================================
+   4. CUSTOMIZATION STUDIO LOCK
+========================================= */
+
+function openStudio(){
+
+ document.getElementById("studioGate").classList.remove("hidden");
+ document.getElementById("studioError").textContent="";
+ document.getElementById("studioPassword").value="";
+
+}
+
+function unlockStudio(){
+
+ const password=document.getElementById("studioPassword").value;
+
+ if(password===STUDIO_PASSWORD){
+
+  document.getElementById("studioGate").classList.add("hidden");
+  document.getElementById("studio").classList.remove("hidden");
+
+  loadInputs();
+
+  setTimeout(()=>{
+   document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+  },100);
+
+ }else{
+
+  document.getElementById("studioError").textContent=
+  "Incorrect studio password!";
+
+ }
+
+}
+
+function closeStudio(){
+
+ document.getElementById("studioGate").classList.add("hidden");
+ document.getElementById("studio").classList.add("hidden");
+
+}
+
+function lockStudio(){
+
+ document.getElementById("studio").classList.add("hidden");
+ document.getElementById("studioGate").classList.add("hidden");
+
+ showToast("Customization studio locked 🔒");
+
+ go("home");
+
+}
+
+document.getElementById("studioPassword")
+.addEventListener("keydown",e=>{
+ if(e.key==="Enter")unlockStudio();
+});
+
+
+/* =========================================
+   5. LOAD AND APPLY CUSTOMIZATION
+========================================= */
+
+function loadInputs(){
+
+ inputName.value=settings.name;
+ inputDate.value=settings.date;
+ inputSender.value=settings.sender;
+ inputHeading.value=settings.heading;
+ inputWelcome.value=settings.welcome;
+ inputGift.value=settings.gift;
+ inputLetter.value=settings.letter;
+ inputFinal.value=settings.final;
+ inputTheme.value=settings.theme;
+
+}
+
+function applySettings(){
+
+ settings={
+  name:inputName.value||"Birthday Star",
+  date:inputDate.value||DEFAULTS.date,
+  sender:inputSender.value||"Your Friend",
+  heading:inputHeading.value||"Birthday Month!",
+  welcome:inputWelcome.value,
+  gift:inputGift.value,
+  letter:inputLetter.value,
+  final:inputFinal.value,
+  theme:inputTheme.value
+ };
+
+ applyToWebsite();
+
+ showToast("All changes applied! 💗");
+
+}
+
+function applyToWebsite(){
+
+ document.getElementById("heading").textContent=settings.heading;
+ document.getElementById("friendName").textContent=
+ "Hey "+settings.name+"! 💗";
+
+ document.getElementById("welcome").textContent=settings.welcome;
+ document.getElementById("giftMessage").textContent=settings.gift;
+ document.getElementById("letterName").textContent=settings.name;
+ document.getElementById("letterText").textContent=settings.letter;
+ document.getElementById("sender").textContent=settings.sender;
+ document.getElementById("finalMessage").textContent=settings.final;
+
+ updateCountdown();
+
+ const themes={
+  pink:["#ff91c8","#b89aff","#160d2c"],
+  purple:["#c09aff","#7865ff","#160d35"],
+  blue:["#79d9ff","#918aff","#091b36"],
+  gold:["#ffd27d","#e8a1d4","#28162c"],
+  night:["#80cfff","#b58bff","#080d27"]
+ };
+
+ const t=themes[settings.theme]||themes.pink;
+
+ document.documentElement.style.setProperty("--pink",t[0]);
+ document.documentElement.style.setProperty("--purple",t[1]);
+ document.documentElement.style.setProperty("--bg",t[2]);
+
+}
+
+
+/* =========================================
+   6. SAVE AND EXPORT SETTINGS
+========================================= */
+
+function saveSettings(){
+
+ try{
+
+  localStorage.setItem("birthdaySettings",JSON.stringify(settings));
+
+  showToast("Settings saved on this device! 💾");
+
+ }catch(e){
+
+  showToast("Could not save settings.");
+
+ }
+
+}
+
+function restoreSettings(){
+
+ try{
+
+  const saved=localStorage.getItem("birthdaySettings");
+
+  if(saved){
+
+   const parsed=JSON.parse(saved);
+
+   if(parsed && typeof parsed==="object"){
+    settings={...DEFAULTS,...parsed};
+   }
+
+  }
+
+ }catch(e){
+
+  settings={...DEFAULTS};
+
+ }
+
+}
+
+function exportSettings(){
+
+ const blob=new Blob(
+  [JSON.stringify(settings,null,2)],
+  {type:"application/json"}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+
+ link.href=url;
+ link.download="birthday-settings.json";
+ link.click();
+
+ URL.revokeObjectURL(url);
+
+}
+
+
+/* =========================================
+   7. COUNTDOWN
+========================================= */
+
+function updateCountdown(){
+
+ const difference=new Date(settings.date+"T00:00:00")-new Date();
+
+ if(difference<=0){
+
+  document.getElementById("days").textContent="🎂";
+  document.getElementById("hours").textContent="00";
+  document.getElementById("minutes").textContent="00";
+  document.getElementById("seconds").textContent="00";
+
+  return;
+
+ }
+
+ days.textContent=Math.floor(difference/86400000);
+ hours.textContent=Math.floor(difference/3600000)%24;
+ minutes.textContent=Math.floor(difference/60000)%60;
+ seconds.textContent=Math.floor(difference/1000)%60;
+
+}
+
+setInterval(updateCountdown,1000);
+
+
+/* =========================================
+   8. GIFT
+========================================= */
+
+function openGift(){
+
+ const result=document.getElementById("giftResult");
+
+ result.classList.toggle("hidden");
+
+ if(!result.classList.contains("hidden")){
+  confetti(100);
+ }
+
+}
+
+
+/* =========================================
+   9. LETTER
+========================================= */
+
+function openLetter(){
+
+ const letter=document.getElementById("letterResult");
+
+ letter.classList.toggle("hidden");
+
+ if(!letter.classList.contains("hidden")){
+  confetti(30);
+ }
+
+}
+
+
+/* =========================================
+   10. PHOTO GALLERY + SLIDESHOW
+========================================= */
+
+document.getElementById("photoFiles")
+.addEventListener("change",function(){
+
+ const files=Array.from(this.files).slice(0,4);
+
+ if(files.some(file=>!file.type.startsWith("image/"))){
+  showToast("Please select image files only.");
+  return;
+ }
+
+ photos=[];
+
+ const gallery=document.getElementById("gallery");
+
+ gallery.innerHTML="";
+
+ let loaded=0;
+
+ files.forEach(file=>{
+
+  const reader=new FileReader();
+
+  reader.onload=e=>{
+
+   photos.push(e.target.result);
+
+   const box=document.createElement("div");
+   box.className="photo";
+
+   const img=document.createElement("img");
+   img.src=e.target.result;
+   img.alt="Friendship memory";
+
+   box.appendChild(img);
+   gallery.appendChild(box);
+
+   loaded++;
+
+   if(loaded===files.length){
+    currentSlide=0;
+    showSlide();
+    startSlideshow();
+   }
+
+  };
+
+  reader.readAsDataURL(file);
+
+ });
+
+ showToast("Loading your memories! 📸");
+
+});
+
+function showSlide(){
+
+ const image=document.getElementById("slideImage");
+
+ if(!photos.length){
+
+  image.removeAttribute("src");
+  image.alt="Upload photos in the customization studio";
+  document.getElementById("slideCount").textContent=
+  "Upload pictures to begin your slideshow.";
+
+  return;
+
+ }
+
+ image.style.opacity="0";
+
+ setTimeout(()=>{
+
+  image.src=photos[currentSlide];
+  image.style.opacity="1";
+
+ },250);
+
+ document.getElementById("slideCount").textContent=
+ (currentSlide+1)+" / "+photos.length;
+
+}
+
+function nextSlide(){
+
+ if(!photos.length)return;
+
+ currentSlide=(currentSlide+1)%photos.length;
+ showSlide();
+
+}
+
+function previousSlide(){
+
+ if(!photos.length)return;
+
+ currentSlide=(currentSlide-1+photos.length)%photos.length;
+ showSlide();
+
+}
+
+function startSlideshow(){
+
+ if(slideInterval)clearInterval(slideInterval);
+
+ slideInterval=setInterval(nextSlide,3500);
+
+}
+
+
+/* =========================================
+   11. MUSIC PLAYER
+========================================= */
+
+document.getElementById("musicFile")
+.addEventListener("change",function(){
+
+ const file=this.files[0];
+
+ if(!file)return;
+
+ if(!file.type.startsWith("audio/")){
+  showToast("Please select an audio file.");
+  return;
+ }
+
+ if(musicURL)URL.revokeObjectURL(musicURL);
+
+ musicURL=URL.createObjectURL(file);
+
+ const audio=document.getElementById("audio");
+
+ audio.src=musicURL;
+
+ document.getElementById("musicStatus").textContent=
+ "Music ready: "+file.name;
+
+ showToast("Music loaded! 🎵");
+
+});
+
+function playSelectedMusic(){
+
+ const audio=document.getElementById("audio");
+
+ if(!audio.src){
+  showToast("Select music first.");
+  return;
+ }
+
+ audio.play()
+ .then(()=>showToast("Music playing! 🎵"))
+ .catch(()=>showToast("Tap Play Music to start."));
+
+}
+
+function toggleMusic(){
+
+ const audio=document.getElementById("audio");
+
+ if(!audio.src){
+  showToast("Select music in the studio first.");
+  return;
+ }
+
+ if(audio.paused){
+
+  audio.play();
+  document.getElementById("musicButton").textContent="⏸ Pause Music";
+
+ }else{
+
+  audio.pause();
+  document.getElementById("musicButton").textContent="▶ Play Music";
+
+ }
+
+}
+
+
+/* =========================================
+   12. FLOATING ANIMATIONS
+========================================= */
+
+const decorations=["💗","✨","🌸","🦋","🎀","⭐","💕","🌷"];
+
+function startParticles(){
+
+ setInterval(()=>{
+
+  const item=document.createElement("div");
+
+  item.className="fall";
+
+  item.textContent=
+  decorations[Math.floor(Math.random()*decorations.length)];
+
+  item.style.left=Math.random()*100+"vw";
+  item.style.fontSize=(15+Math.random()*25)+"px";
+  item.style.animationDuration=(5+Math.random()*8)+"s";
+
+  document.getElementById("particles").appendChild(item);
+
+  setTimeout(()=>item.remove(),14000);
+
+ },500);
+
+}
+
+
+/* =========================================
+   13. CONFETTI AND FIREWORKS
+========================================= */
+
+function confetti(amount=100){
+
+ const items=["🎉","🎊","✨","💗","🌸","⭐"];
+
+ for(let i=0;i<amount;i++){
+
+  const item=document.createElement("div");
+
+  item.className="fall";
+
+  item.textContent=
+  items[Math.floor(Math.random()*items.length)];
+
+  item.style.left=Math.random()*100+"vw";
+  item.style.animationDuration=(2+Math.random()*4)+"s";
+
+  document.getElementById("particles").appendChild(item);
+
+  setTimeout(()=>item.remove(),6500);
+
+ }
+
+}
+
+function launchCelebration(){
+
+ document.getElementById("finalResult").classList.remove("hidden");
+
+ confetti(180);
+
+}
+
+function showToast(message){
+
+ const toast=document.getElementById("toast");
+
+ toast.textContent=message;
+ toast.style.display="block";
+
+ setTimeout(()=>toast.style.display="none",2500);
+
+}
+
+function go(id){
+
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+
+}
+
+
+/* =========================================
+   14. INITIALIZATION
+========================================= */
+
+restoreSettings();
+applyToWebsite();
+showSlide();
+
+</script>
+
+</body>
+</html>
